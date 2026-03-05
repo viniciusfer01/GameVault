@@ -1,11 +1,14 @@
 package utils.GameVault.backlog;
 
+import org.springframework.stereotype.Service;
+
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+@Service
 public class UserGameListsService {
 
 	private final GameCatalogService gameCatalogService;
@@ -45,5 +48,9 @@ public class UserGameListsService {
 	private static final class UserLists {
 		private final Set<Game> backlog = new LinkedHashSet<>();
 		private final Set<Game> completed = new LinkedHashSet<>();
+	}
+
+	public void clear() {
+		listsByUser.clear();
 	}
 }
